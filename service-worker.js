@@ -63,6 +63,13 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // La API nunca se cachea: sus respuestas cambian a cada momento y llevan
+  // datos de sesión. Cachearlas dejaba al panel mostrando listas viejas.
+  if (url.pathname.startsWith('/api/')) {
+    event.respondWith(fetch(event.request, { cache: 'no-store' }));
+    return;
+  }
+
   // JS, CSS y datos → Network First (bypass caché HTTP del navegador)
   if (NETWORK_FIRST_PATHS.some(p => url.pathname.startsWith(p))) {
     event.respondWith(
