@@ -1,11 +1,13 @@
 name: Descargar Precipitaciones Arauco
 
+# DESACTIVADO el 2026-12-17, al dar de baja el sitio en Vercel.
+# Ya no se ejecuta solo cada lunes; queda disponible solo en modo manual.
+# Para reactivarlo: descomentar el bloque schedule.
 on:
-  # Cada lunes a las 00:30 hora Chile (UTC-4 = 04:30 UTC)
-  schedule:
-    - cron: '30 4 * * 1'
+  # schedule:
+  #   - cron: '30 4 * * 1'   # cada lunes a las 00:30 hora Chile (UTC-4)
 
-  # Ejecución manual para pruebas
+  # Ejecución manual desde la pestaña Actions
   workflow_dispatch:
 
 jobs:

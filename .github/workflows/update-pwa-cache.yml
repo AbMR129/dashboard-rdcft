@@ -1,8 +1,14 @@
 name: Actualizar versión PWA
 
+# DESACTIVADO el 2026-12-17, al dar de baja el sitio en Vercel.
+# Ya no se dispara en cada push; queda disponible solo en modo manual.
+# Para reactivarlo: descomentar el bloque push.
 on:
-  push:
-    branches: [ main ]
+  # push:
+  #   branches: [ main ]
+
+  # Ejecución manual desde la pestaña Actions
+  workflow_dispatch:
 
 jobs:
   update-cache-version:
